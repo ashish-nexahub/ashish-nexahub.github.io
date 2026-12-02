@@ -15,6 +15,7 @@
   --a3: #f472b6;
   --nav-bg: rgba(7, 9, 20, .78);
   --shadow: 0 12px 40px rgba(0, 0, 0, .35);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, .28);
   --glow: rgba(124, 92, 255, .45);
   --chip-bg: rgba(124, 92, 255, .13);
   --chip-border: rgba(124, 92, 255, .38);
@@ -40,6 +41,7 @@
   --a3: #db2777;
   --nav-bg: rgba(245, 247, 252, .82);
   --shadow: 0 12px 32px rgba(30, 40, 90, .12);
+  --shadow-sm: 0 4px 14px rgba(30, 40, 90, .10);
   --glow: rgba(91, 61, 245, .28);
   --chip-bg: rgba(91, 61, 245, .08);
   --chip-border: rgba(91, 61, 245, .28);
@@ -51,8 +53,32 @@
 }
 
 :root {
-  --r: 18px;
+  /* =====  DESIGN TOKENS (NexaHub Design System v1)  =====
+     Edit here; every page and component reads from these. */
+
+  /* Spacing: 4/8 px grid */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+
+  /* Type scale (1.25 ratio, fluid at the top end) */
+  --fs-xs: .78rem;  --fs-sm: .9rem;   --fs-md: 1rem;     --fs-lg: 1.15rem;
+  --fs-xl: 1.5rem;  --fs-2xl: 2rem;
+  --fs-h2: clamp(1.9rem, 4vw, 2.7rem);
+  --fs-h1: clamp(2.7rem, 7vw, 4.8rem);
+  --lh-tight: 1.15; --lh-body: 1.65;
+
+  /* Radii */
+  --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-pill: 999px;
+  --r: var(--r-lg);
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: 6vw;
+
+  /* Motion */
   --ease: cubic-bezier(.2, .8, .2, 1);
+  --dur-1: .25s; --dur-2: .35s; --dur-3: .8s;
+
   --nav-h: 68px;
   /* SF Pro on Apple devices; Inter is a close fallback elsewhere */
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'SF Pro', 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;

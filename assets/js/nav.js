@@ -1,47 +1,37 @@
-// Navbar: mobile menu, scroll progress, scroll-spy, back-to-top
+// Navigation: mobile menu and "you are here" highlighting.
 (function () {
-  const nav = document.querySelector('nav');
-  const menu = document.getElementById('menu');
-  const burger = document.getElementById('burger');
-  const bar = document.getElementById('progress');
-  const toTop = document.getElementById('toTop');
+  var menu = document.getElementById('menu');
+  var burger = document.getElementById('burger');
+  if (!menu || !burger) return;
 
-  burger.addEventListener('click', () => {
-    const open = menu.classList.toggle('open');
-    burger.setAttribute('aria-expanded', open);
-  });
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    menu.classList.remove('open');
-    burger.setAttribute('aria-expanded', 'false');
-  }));
-
-  // Throttled scroll work (one rAF per frame)
-  let ticking = false;
-  function onScroll() {
-    const h = document.documentElement;
-    const max = h.scrollHeight - h.clientHeight;
-    bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
-    nav.classList.toggle('scrolled', h.scrollTop > 10);
-    toTop.classList.toggle('show', h.scrollTop > 700);
-    ticking = false;
+  function setOpen(open) {
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
   }
-  addEventListener('scroll', () => {
-    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
-  }, { passive: true });
-  onScroll();
 
-  toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+  burger.addEventListener('click', function () { setOpen(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
 
-  // Highlight the nav link of the section currently in view
-  const links = [...menu.querySelectorAll('a')];
-  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
-  const spy = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      links.forEach(l => l.classList.remove('active'));
-      const link = map.get(e.target.id);
-      if (link) link.classList.add('active');
+  // Highlight the link of the section currently in view (one cheap observer, no scroll handler)
+  if (!('IntersectionObserver' in window)) return;
+  var links = {};
+  menu.querySelectorAll('a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      Object.keys(links).forEach(function (id) {
+        links[id].classList.remove('active');
+        links[id].removeAttribute('aria-current');
+      });
+      var link = links[entry.target.id];
+      if (link) { link.classList.add('active'); link.setAttribute('aria-current', 'true'); }
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+
+  Object.keys(links).forEach(function (id) {
+    var section = document.getElementById(id);
+    if (section) spy.observe(section);
+  });
 })();

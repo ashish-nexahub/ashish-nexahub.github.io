@@ -1,0 +1,79 @@
+/* =====================================================================
+   Design tokens: the single source of truth for the whole site.
+   Change a value here and every page follows.
+   ===================================================================== */
+
+:root {
+  /* Spacing: 4 / 8 px grid */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+
+  /* Type scale */
+  --fs-xs: .8rem;   --fs-sm: .9rem;   --fs-md: 1rem;     --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem; --fs-2xl: 1.75rem;
+  --fs-h2: clamp(1.65rem, 3vw, 2.25rem);
+  --fs-h1: clamp(2.25rem, 5vw, 3.5rem);
+  --lh-tight: 1.2;
+  --lh-body: 1.65;
+
+  /* Radius */
+  --r-sm: 6px; --r-md: 8px; --r-lg: 12px; --r-pill: 999px;
+
+  /* Layout */
+  --container: 1160px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --header-h: 64px;
+
+  /* Motion (kept minimal: color and border changes only) */
+  --dur: .15s;
+
+  /* SF Pro on Apple devices; Inter is a close fallback elsewhere */
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'SF Pro', 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ---------- Light theme (default) ---------- */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-alt: #f4f6fa;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #0b5cff;
+  --primary-hover: #0847c4;
+  --primary-soft: #e8f0ff;
+  --on-primary: #ffffff;
+  --success: #15803d;
+  --success-soft: #e7f6ec;
+  --warning: #b45309;
+  --warning-soft: #fff3df;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06);
+  --shadow: 0 6px 20px rgba(15, 23, 42, .08);
+}
+
+/* ---------- Dark theme ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --bg-alt: #0e1729;
+  --surface: #111c30;
+  --surface-2: #0f1829;
+  --border: #1f2d46;
+  --border-strong: #2d3f5f;
+  --text: #e8eef8;
+  --muted: #a3b3cc;
+  --primary: #5b9bff;
+  --primary-hover: #86b4ff;
+  --primary-soft: rgba(91, 155, 255, .14);
+  --on-primary: #06122b;
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, .12);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, .12);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .35);
+  --shadow: 0 6px 20px rgba(0, 0, 0, .4);
+}

@@ -1,33 +1,34 @@
-# Ashish Naikade | Portfolio
+# Ashish Naikade: Portfolio
 
-Responsive portfolio with light / dark mode. Plain HTML, CSS and JavaScript (no build step).
+Static portfolio site (plain HTML, CSS, JS). No build step. Hosted free on GitHub Pages.
 
-Sections: Home, About, Products (NexaERP, NexaHRM: coming soon), Education, FAQ, Contact.
-
-Each product also has its own detail page: `nexaerp.html` and `nexahrm.html` (overview, modules, how it works, roadmap, FAQ, early-access button).
+## Pages
+- `index.html`: recruiter-facing portfolio (About, Skills, Experience, Personal Projects, Education, Contact)
+- `nexaerp.html`, `nexahrm.html`: personal project pages
+- `company.html`: NexaHub (brand for the personal projects)
+- `design-system.html`: tokens and components reference
+- `404.html`, `robots.txt`, `sitemap.xml`
 
 ## Structure
 ```
-index.html
-nexaerp.html        # NexaERP product page
-nexahrm.html        # NexaHRM product page
 assets/
-├── css/   variables, base, animations, layout, components, sections, product, responsive
-├── js/    theme, nav, typing, reveal, particles, copy, protect, main
-├── images/ashish.jpg        <- add your photo here (600x600, under 500 KB)
-└── resume/Ashish_Naikade_Resume.pdf
+  css/  tokens.css  base.css  components.css  pages.css  responsive.css
+  js/   theme.js  nav.js  copy.js  protect.js  ds.js
+  images/ashish.jpg   <- add your photo here (exact name)
+  resume/Ashish_Naikade_Resume.pdf
 ```
+Change colors, spacing and fonts only in `assets/css/tokens.css`.
 
-## Customize
-- **Product copy:** edit the two cards in the `#products` section of `index.html`, and the text in `nexaerp.html` / `nexahrm.html` (modules, roadmap, FAQ). Everything on the product pages is planned scope, so change it to match what you really build.
-- **Page preview image:** the dashboard mock-up on each product page is an illustrative placeholder built in CSS. Replace it with real screenshots once you have them.
-- **Early-access emails:** the buttons use `mailto:` links. Change the address or subject in `index.html`.
-- **Photo:** save as `assets/images/ashish.jpg`. It is shown as a CSS background with a click-blocking layer and no right-click/drag. Browsers must download an image to display it, so this deters casual saving but cannot fully prevent it. Use a modest-size image.
-- **Resume:** replace `assets/resume/Ashish_Naikade_Resume.pdf` (it is publicly downloadable).
-- **Font:** SF Pro is used automatically on Apple devices (Apple's license does not allow hosting it on a website). Other devices fall back to Inter, a very similar typeface.
-- **Colors:** `assets/css/variables.css`
+## Before publishing
+1. Add your photo as `assets/images/ashish.jpg`.
+2. Replace `your-email@example.com` with your real email (VS Code: Ctrl+Shift+H, replace in all files).
+3. Replace the resume PDF if it changes (keep the file name).
 
-## Deploy on GitHub Pages
-1. Repo named `ashish-nexahub.github.io` (public). Put the contents of this folder at the repo root and push.
-2. Settings → Pages → Deploy from a branch → main → / (root).
-3. Live at `https://ashish-nexahub.github.io` after about a minute.
+## Deploy
+Repo named `ashish-nexahub.github.io`, files at the repo root, then:
+`git add . && git commit -m "Update portfolio" && git push`
+Settings > Pages > Deploy from branch `main` / root.
+
+## Notes
+- Photo protection (no right-click or drag) is a deterrent only; anything shown in a browser can be saved.
+- SF Pro cannot be self-hosted (Apple license). The font stack uses SF Pro on Apple devices and Inter elsewhere.

@@ -7,7 +7,7 @@
 }
 .crumb { color: var(--muted); font-size: .88rem; margin-bottom: 18px; }
 .crumb a { color: var(--a2); font-weight: 600; }
-.p-hero h1 { font-size: clamp(2.8rem, 7vw, 4.8rem); margin: 16px 0 8px; }
+.p-hero h1 { font-size: var(--fs-h1); margin: 16px 0 8px; }
 .p-tagline { font-size: clamp(1.15rem, 2.6vw, 1.55rem); font-weight: 600; margin-bottom: 14px; }
 .p-hero .lead { margin-top: 0; }
 .p-note { margin-top: 18px; font-size: .82rem; color: var(--muted); }
@@ -53,7 +53,7 @@
 }
 
 /* Section helpers */
-.p-sec { padding-top: 90px; padding-bottom: 90px; }
+.p-sec { padding-top: var(--s-8); padding-bottom: var(--s-8); }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
 .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
 .pain-grid .card h3 { font-size: 1.1rem; }
